@@ -1,18 +1,23 @@
-package ru.netology;
+package ru.netology.geo;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import ru.netology.entity.Country;
 import ru.netology.entity.Location;
-import ru.netology.geo.GeoServiceImpl;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.equalTo;
+import static org.junit.jupiter.api.Assertions.*;
 
-public class GeoServiceImplTest {
+class GeoServiceImplTest {
+
+    @BeforeEach
+    void setUp() {
+    }
 
     @ParameterizedTest(name = "Установить локализацию по IP {0}")
     @CsvSource({
@@ -21,7 +26,6 @@ public class GeoServiceImplTest {
             "172.146.64.13, Moscow, RUSSIA, null, 0",
             "96.98.211.55, New York, USA, null,  0"
     })
-
     @DisplayName("Установить локацию по IP")
     void givenIP_whenFindByIP_thenSetCorrectLocation(String ip, String city, Country country, String street, int builing) {
         //arranged
